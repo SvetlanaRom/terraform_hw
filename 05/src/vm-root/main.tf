@@ -7,7 +7,7 @@ data "template_file" "cloud_init" {
 }
 
 module "test-vm" {
-  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=main"
+  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=0f41ce711a18cd1a0cb037f21ab3c4acc9257c88"
   env_name       = var.test_vm_env_name
   network_id     = local.vpc_test["0"].network_id
   subnet_zones   = [for s in values(local.vpc_test) : s.zone]
@@ -21,7 +21,7 @@ module "test-vm" {
 }
 
 module "example-vm" {
-  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=main"
+  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=0f41ce711a18cd1a0cb037f21ab3c4acc9257c88"
   env_name       = var.example_vm_env_name
   network_id     = local.vpc_example["0"].network_id
   subnet_zones   = [for s in values(local.vpc_example) : s.zone]
