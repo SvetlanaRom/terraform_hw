@@ -20,35 +20,35 @@ variable "default_zone" {
   description = "https://cloud.yandex.ru/docs/overview/concepts/geo-scope"
 }
 
-variable "random_len" {
-  type = number
-  default = 8
-}
+# variable "random_len" {
+#   type = number
+#   default = 8
+# }
 
-variable "random_upper" {
-  type = bool
-  default = false
-}
+# variable "random_upper" {
+#   type = bool
+#   default = false
+# }
 
-variable "random_lower" {
-  type = bool
-  default = true
-}
+# variable "random_lower" {
+#   type = bool
+#   default = true
+# }
 
-variable "random_numeric" {
-  type = bool
-  default = true
-}
+# variable "random_numeric" {
+#   type = bool
+#   default = true
+# }
 
-variable "random_special" {
-  type = bool
-  default = false
-}
+# variable "random_special" {
+#   type = bool
+#   default = false
+# }
 
-variable "s3_size" {
-  type = number
-  default = 1073741824
-}
+# variable "s3_size" {
+#   type = number
+#   default = 1073741824
+# }
 
 variable "vault_path" {
   type = string
@@ -72,7 +72,7 @@ variable "vault_token" {
 
 variable "vault_path_new" {
   type = string
-  default = "secret/my_credentials"
+  default = "secret/my_credentials1"
 }
 
 variable "vault_pass" {

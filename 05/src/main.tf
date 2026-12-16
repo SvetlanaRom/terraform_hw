@@ -114,20 +114,20 @@
 #   db_name = var.db_name_example
 # }
 
-resource "random_string" "unique_id" {
-  length  = var.random_len
-  upper   = var.random_upper
-  lower   = var.random_lower
-  numeric = var.random_numeric
-  special = var.random_special
-}
+# resource "random_string" "unique_id" {
+#   length  = var.random_len
+#   upper   = var.random_upper
+#   lower   = var.random_lower
+#   numeric = var.random_numeric
+#   special = var.random_special
+# }
 
-module "s3" {
-  source = "./s3"
+# module "s3" {
+#   source = "./s3"
 
-  bucket_name = "simple-bucket-${random_string.unique_id.result}"
-  max_size    = var.s3_size
-}
+#   bucket_name = "simple-bucket-${random_string.unique_id.result}"
+#   max_size    = var.s3_size
+# }
 
 data "vault_generic_secret" "vault_example" {
   path = var.vault_path
