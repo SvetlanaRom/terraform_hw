@@ -2,6 +2,7 @@ terraform {
   required_providers {
     yandex = {
       source = "yandex-cloud/yandex"
+      version = "~> 0.266.0"
     }
   }
   required_version = "~>1.16.0"
@@ -12,6 +13,7 @@ resource "yandex_mdb_mysql_cluster" "my_cluster" {
   environment = var.environment
   network_id  = var.network_id
   version     = var.version_db
+  security_group_ids = var.security_group_ids
 
   resources {
     resource_preset_id = var.resources_db["resource_preset_id"]
