@@ -3,7 +3,6 @@ resource "yandex_iam_service_account" "vm_sa" {
   folder_id = var.folder_id
 }
 
-# Роль позволяет как загружать (push), так и скачивать (pull) образы
 resource "yandex_resourcemanager_folder_iam_member" "pusher" {
   folder_id = var.folder_id
   role      = "container-registry.images.pusher"
