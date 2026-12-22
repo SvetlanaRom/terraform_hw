@@ -1,0 +1,20 @@
+name: project-web
+
+include:
+  - path: ./proxy.yaml
+
+services:
+  web:
+    image: {{ image_name }}
+    container_name: web_python
+    restart: on-failure
+    networks:
+      backend:
+        ipv4_address: 172.20.0.5
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=3306
+      - DB_USER=${MYSQL_USER}
+      - DB_PASSWORD=${MYSQL_PASSWORD}
+      - DB_NAME=${MYSQL_DATABASE}
+      - DB_TABLE=${MYSQL_TABLE}

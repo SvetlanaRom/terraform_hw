@@ -1,0 +1,83 @@
+- name: Deploy web application on VM
+  hosts: all
+  become: yes
+  gather_facts: no
+  vars:
+    app_dir: "/opt/app"
+
+  pre_tasks:
+    - name: Wait for SSH to become available on the VM
+      ansible.builtin.wait_for_connection:
+        timeout: 300
+
+    - name: Wait for cloud-init to complete
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+
+    - name: Gather facts about the system now that the VM is ready
+      ansible.builtin.setup:
+
+  tasks:
+    - name: Copy source code and Dockerfile to the VM
+      copy:
+        src: ./web/
+        dest: "{{ app_dir }}/"
+      register: copy_code
+
+    - name: Find all source files on the VM and calculate their checksums
+      ansible.builtin.find:
+        paths: "{{ app_dir }}"
+        recurse: yes
+        get_checksum: yes
+        checksum_algorithm: sha1
+        excludes: "compose.yaml,.env"
+      register: app_files
+
+    - name: Form unique image tag based on code hash
+      ansible.builtin.set_fact:
+        image_tag: "{{ (app_files.files | sort(attribute='path') | map(attribute='checksum') | join('')) | hash('sha1') | truncate(8, True, '') }}"
+
+    - name: Form full image name with registry and tag
+      ansible.builtin.set_fact:
+        image_name: "cr.yandex/{{ registry_id }}/web-python:{{ image_tag }}"
+
+    - name: Check if an image with this tag exists locally
+      community.docker.docker_image_info:
+        name: "{{ image_name }}"
+      register: image_info
+
+    - name: Get IAM token for the VM from Yandex Cloud metadata service
+      uri:
+        url: http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token
+        headers:
+          Metadata-Flavor: Google
+        return_content: yes
+      register: iam_token_response
+
+    - name: Authorize Docker in Yandex Container Registry
+      community.docker.docker_login:
+        registry_url: cr.yandex
+        username: iam
+        password: "{{ (iam_token_response.content | from_json).access_token }}"
+
+    - name: Build and push image with new tag (only when code changes)
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        source: build
+        push: yes
+        build:
+          path: "{{ app_dir }}"
+          dockerfile: Dockerfile.python
+      when: image_info.images | length == 0
+
+    - name: Generate compose.yaml with the current image tag
+      ansible.builtin.template:
+        src: ./templates/compose.yaml.j2
+        dest: "{{ app_dir }}/compose.yaml"
+        mode: "0644"
+
+    - name: Start project via Docker Compose
+      community.docker.docker_compose_v2:
+        project_src: "{{ app_dir }}"
+        state: present
+        pull: missing
