@@ -257,12 +257,6 @@ locals {
   security_group_ingress_db = [
     {
       protocol       = "TCP"
-      description    = "разрешить входящий ssh"
-      v4_cidr_blocks = ["95.165.142.245/32"]
-      port           = 22
-    },
-    {
-      protocol       = "TCP"
       description    = "разрешить входящий доступ к базе данных"
       v4_cidr_blocks = [var.subnet_data["web"]["cidr"]]
       port           = 3306
