@@ -1,2 +1,6 @@
+Dockerfile
+proxy.yaml
+compose.yaml
 .env
-.git/
+haproxy/
+nginx/

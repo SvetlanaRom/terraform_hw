@@ -11,3 +11,6 @@
 # own secret vars store.
 personal.auto.tfvars
 id_ed25519.pub
+
+**/playbook/group_vars/all/vars.yml
+**/playbook/web/.env
